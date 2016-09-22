@@ -7,7 +7,7 @@ Four phases:
 
 The Parser, Phase 2, handles one trip file at a time.  We launch several of these, one per CPU, and they all work in parallel.  No chance of deadlock since the only database access is up front to check the subscription. The Parser only writes files to disk. 
 
-Phases 2 and 4 operate on batches of trips.  There is a single cron job that runs once a minute to start processing the batch of trips that have arrived since the last run.  No concurrency, just one process that should always finish in less than a minute.  With an ETL process, it's better to process batches using a single thread than to process one item at a time from multiple threads.
+Phases 2 and 4 operate on batches of trips.  There is a single cron job that runs once a minute to start processing the batch of trips that have arrived since the last run.  No concurrency, just one process that should always finish in less than a minute.  With an ETL process, it's better to process batches using a single thread than to process one item at a time from multiple threads.  This approach also removes the menace of deadlock conditions, which we have with the current setup.
 
 The current code does Phase 1 and Phase 2 using the same python file.  To make the Parser, two changes:
 
